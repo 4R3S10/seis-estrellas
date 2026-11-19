@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Conexión · Seis Estrellas Panel</title>
+<link rel="icon" href="../img/icono.png"><link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<header><img src="../img/escudo.png" alt="" width="90"><h1>Casi listo</h1></header>
+<main>
+<div class="caja" id="ok">
+<p>Copia esta dirección completa y pégala en el panel, en la tarjeta de la red que estás conectando
+(«Pega aquí la dirección tras autorizar» → <b>Terminar</b>).</p>
+<textarea id="url" rows="4" readonly></textarea>
+<p><button id="copiar">Copiar</button> <span id="estado" class="nota"></span></p>
+<p class="nota">Esta página no envía tu código a ningún sitio: solo te lo muestra para que lo copies.</p>
+</div>
+<div class="caja" id="error" hidden><p>La red no ha devuelto ningún código. Vuelve al panel y pulsa «Conectar» otra vez.</p></div>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  if (!q.get("code")) { document.getElementById("ok").hidden = true; document.getElementById("error").hidden = false; }
+  document.getElementById("url").value = location.href;
+  document.getElementById("copiar").onclick = async () => {
+    try { await navigator.clipboard.writeText(location.href); document.getElementById("estado").textContent = "Copiada."; }
+    catch { document.getElementById("url").select(); document.getElementById("estado").textContent = "Selecciónala y cópiala."; }
+  };
+</script>
+</body>
+</html>
